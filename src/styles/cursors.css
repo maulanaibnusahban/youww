@@ -1,0 +1,49 @@
+@layer components {
+  @media (any-hover: hover) and (any-pointer: fine) {
+    :root {
+      --cursor-paper: url('../assets/cursors/arrow-paper.svg') 4 3, auto;
+      --cursor-action: url('../assets/cursors/route-stop.svg') 12 12, pointer;
+      --cursor-zoom: url('../assets/cursors/photo-zoom.svg') 10 10, zoom-in;
+      --cursor-horizontal: url('../assets/cursors/horizontal.svg') 14 12, ew-resize;
+      cursor: var(--cursor-paper);
+    }
+
+    :root, .lightbox::backdrop {
+      --cursor-night: url('../assets/cursors/arrow-night.svg') 4 3, auto;
+    }
+
+    :where(.curtain, [data-tone='night'], .lightbox, .music-control[data-light='false']),
+    .lightbox::backdrop {
+      cursor: var(--cursor-night);
+    }
+
+    :where(a[href], button) {
+      cursor: var(--cursor-action);
+    }
+
+    :where(.gallery-photo) {
+      cursor: var(--cursor-zoom);
+    }
+
+    :where(.music-range) {
+      cursor: var(--cursor-horizontal);
+    }
+
+    :where(:disabled, [aria-disabled='true']) {
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active) {
+      :root {
+        --cursor-paper: auto;
+        --cursor-action: pointer;
+        --cursor-zoom: zoom-in;
+        --cursor-horizontal: ew-resize;
+      }
+
+      :root, .lightbox::backdrop {
+        --cursor-night: auto;
+      }
+    }
+  }
+}

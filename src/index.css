@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
+@import './styles/tokens.css';
+@import './styles/journey.css';
+@import './styles/cursors.css';
+
+@config '../tailwind.config.js';
