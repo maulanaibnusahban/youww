@@ -74,6 +74,7 @@ export function Lightbox({ index, opener, onClose, onNavigate }) {
             loading="eager"
             sizes="(min-width: 1024px) 58rem, 90vw"
             className="lightbox-photo w-full [&_img]:object-contain"
+            imageClassName="[@media(hover:none)]:grayscale-0"
             style={{ aspectRatio: 'auto' }}
           />
           <figcaption className="mt-3 grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 sm:gap-4">

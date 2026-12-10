@@ -19,7 +19,7 @@ const routePath = points.slice(1).reduce((path, x, index) => {
   return `${path} C${mid} ${bend} ${mid} ${bend} ${x} 18`
 }, `M${points[0]} 18`)
 
-function MonthCard({ chapter }) {
+function MonthCard({ chapter, touchColor }) {
   const headingId = `month-${chapter.number}`
 
   return (
@@ -28,6 +28,7 @@ function MonthCard({ chapter }) {
         <Photo
           photo={chapter.photo}
           revealColor
+          colorToggleLabel={touchColor ? `Warna foto ${chapter.month}` : undefined}
           sizes="(min-width: 1280px) 480px, (min-width: 640px) 44vw, 92vw"
           className="absolute inset-0 size-full"
           imageClassName="station-photo"
@@ -54,6 +55,7 @@ function MonthCard({ chapter }) {
 
 export function JourneyHorizontal({ ready, scroller }) {
   const pinAllowed = useMediaQuery(pinnedJourneyQuery)
+  const touchColor = useMediaQuery('(hover: none)')
   const reduced = useReducedMotion()
   const scrollLinked = ready && pinAllowed
   const panel = useRef(null)
@@ -129,7 +131,7 @@ export function JourneyHorizontal({ ready, scroller }) {
               <ol className="relative flex">
                 {months.map((chapter) => (
                   <li key={chapter.number} className="min-w-0 basis-full shrink-0 snap-start">
-                    <MonthCard chapter={chapter} />
+                    <MonthCard chapter={chapter} touchColor={touchColor} />
                   </li>
                 ))}
               </ol>

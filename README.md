@@ -30,9 +30,9 @@ Semua teks, tanggal, dan media diatur di [`src/data/journey.js`](src/data/journe
 | Nama, tanggal, usia | Ubah `name`, `fullName`, dan `age` di awal file serta `birthday.date` jika tanggalnya berbeda. ISO `2026-12-12T00:00:00+07:00` berarti tengah malam di Jakarta. |
 | Bab bulanan, fakta, surat | Ubah `months` untuk bulan, judul, cerita, dan catatan. Gunakan `facts.items` untuk fakta dan `letter` untuk surat. |
 | Foto | Ganti argumen URL pertama pada `photo(...)` di `hero.photo`, `months`, atau `gallery.photos`. Perbarui teks alternatif pada argumen kedua sesuai isi foto baru. Argumen dimensi opsional mengatur rasio gambar. |
-| Foto lokal | Simpan di `public/photos/` dan pakai URL seperti `./photos/kenangan.jpg`. Foto tetap ditampilkan hitam putih. |
+| Foto lokal | Simpan di `public/photos/` dan pakai URL seperti `./photos/kenangan.jpg`. |
 
-Foto perjalanan dan galeri memakai sumber berwarna. Tampilan awal hitam putih dan warna muncul dari titik hover. Bila foto gagal dimuat, bingkai abu-abu mempertahankan ukurannya. [Lorem Picsum](https://picsum.photos/)
+Foto Journey dan Galeri memakai sumber berwarna. Di desktop, warna muncul dari titik hover. Di layar sentuh, ketuk foto Journey untuk beralih antara warna dan hitam putih. Ketuk foto Galeri untuk membuka lightbox berwarna. Bila foto gagal dimuat, bingkai abu-abu mempertahankan ukurannya. [Lorem Picsum](https://picsum.photos/)
 
 ### Memasang lagu latar
 

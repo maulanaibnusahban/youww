@@ -200,14 +200,14 @@ export const journey = {
     previous: "Foto sebelumnya",
     next: "Foto berikutnya",
     photos: [
-      photo("/agust.jpeg", "Rumput keemasan dengan pepohonan gelap di belakangnya", 1600, 1200),
+      photo("/agust.jpeg", "", 1600, 1200),
       photo("juni.jpeg", ""),
       photo("julay.jpeg", ""),
-      photo("december.jpeg", "Hamparan rumput dengan pepohonan yang terselubung kabut", 1600, 1200),
-      photo("january.jpeg", "Garis-garis ladang terbuka yang bertemu di cakrawala", 1600, 1200),
+      photo("december.jpeg", "", 1600, 1200),
+      photo("january.jpeg", "", 1600, 1200),
       photo("2024.webp", ""),
       photo("october.jpeg", ""),
-      photo("04.jpeg", "Danau yang membentang di kaki pegunungan", 1600, 1200),
+      photo("04.jpeg", "", 1600, 1200),
     ],
   },
   letter: {

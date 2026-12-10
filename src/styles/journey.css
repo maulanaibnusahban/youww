@@ -62,6 +62,7 @@
   }
 
   .photo-frame[data-color-hover] .photo-color-layer,
+  .photo-frame[data-color-tapped] .photo-color-layer,
   .gallery-photo:focus-visible .photo-color-layer {
     --photo-radius: 114%;
   }
