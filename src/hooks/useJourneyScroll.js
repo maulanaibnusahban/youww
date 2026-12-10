@@ -7,6 +7,15 @@ function scrollDistance(element) {
   return Math.max(0, element.scrollWidth - element.clientWidth)
 }
 
+function isPageWithinPin(pin, top = window.scrollY) {
+  return top >= pin.start - 1 && top <= pin.end + 1
+}
+
+function isPageStayingInPin(pin, scroller) {
+  return isPageWithinPin(pin)
+    && (scroller?.isScrolling !== 'smooth' || isPageWithinPin(pin, scroller.targetScroll))
+}
+
 function scrollPageTo(pin, progress, scroller, options) {
   const top = pin.start + (pin.end - pin.start) * progress
 
@@ -30,46 +39,55 @@ export function useJourneyScroll({ enabled, panel, content, header, track, viewp
     const wideLayout = window.matchMedia('(min-width: 640px)')
     let cancelled = false
     let frame = 0
-    let lastWrittenLeft = null
+    let lastSyncedLeft
     let pinnedOffset
     let pinnedDistance
-    let settledMonth = 0
 
     function syncFromPage(pin) {
       const distance = scrollDistance(rail)
       const left = Math.round(pin.progress * distance)
-      const nearest = Math.round(pin.progress * segments)
-      if (Math.abs(pin.progress - nearest / segments) * distance <= 2) settledMonth = nearest
-
       const difference = Math.abs(left - rail.scrollLeft)
 
       if (difference > 1 || (difference > 0 && (pin.progress === 0 || pin.progress === 1))) {
         rail.scrollLeft = left
-        lastWrittenLeft = rail.scrollLeft
       }
+      lastSyncedLeft = rail.scrollLeft
 
       onProgress(pin.progress)
     }
 
     function syncFromRail() {
-      if (rail.scrollLeft === lastWrittenLeft) return
-      lastWrittenLeft = null
+      const left = rail.scrollLeft
+      if (left === lastSyncedLeft) return
+      lastSyncedLeft = left
+
+      const pin = trigger.current
+      const pageScroller = scroller.current
+      // A delayed horizontal scroll can arrive as the page leaves the pinned section.
+      if (pin && !isPageStayingInPin(pin, pageScroller)) {
+        syncFromPage(pin)
+        return
+      }
 
       const distance = scrollDistance(rail)
-      const progress = distance > 0 ? Math.min(1, Math.max(0, rail.scrollLeft / distance)) : 0
+      const progress = distance > 0 ? Math.min(1, Math.max(0, left / distance)) : 0
       onProgress(progress)
 
-      if (trigger.current) scrollPageTo(trigger.current, progress, scroller.current, { immediate: true })
+      if (pin) scrollPageTo(pin, progress, pageScroller, { immediate: true })
     }
 
     function settleOnMonth() {
       const pin = trigger.current
-      if (!pin) return
+      const pageScroller = scroller.current
+      if (!pin || !isPageStayingInPin(pin, pageScroller)) {
+        queuedMonth.current = null
+        return
+      }
 
       if (queuedMonth.current !== null) {
         const progress = queuedMonth.current
         queuedMonth.current = null
-        scrollPageTo(pin, progress, scroller.current, { duration: duration.reveal })
+        scrollPageTo(pin, progress, pageScroller, { duration: duration.reveal })
         return
       }
       if (!pin.isActive) return
@@ -79,16 +97,15 @@ export function useJourneyScroll({ enabled, panel, content, header, track, viewp
       const slideWidth = scrollDistance(rail) / segments
       if (Math.abs(position - nearest) * slideWidth <= 2) return
 
-      // Finish in the direction the visitor moved from the last aligned card.
-      const month = position > settledMonth ? Math.ceil(position) : Math.floor(position)
-      scrollPageTo(pin, month / segments, scroller.current, { duration: duration.quick })
+      // Finish in the visitor's most recent scroll direction.
+      const month = pin.direction > 0 ? Math.ceil(position) : Math.floor(position)
+      scrollPageTo(pin, month / segments, pageScroller, { duration: duration.quick })
     }
 
     function releasePin() {
       trigger.current?.kill()
       trigger.current = null
       delete panelElement.dataset.journeyPinned
-      lastWrittenLeft = null
       setPinned(false)
 
       if (queuedMonth.current !== null && !cancelled) {
@@ -165,7 +182,6 @@ export function useJourneyScroll({ enabled, panel, content, header, track, viewp
 
       const progress = rail.scrollLeft / distance
       const { top, bottom } = panelElement.getBoundingClientRect()
-      settledMonth = Math.round(progress * segments)
       pinnedOffset = offset
       pinnedDistance = distance
       panelElement.dataset.journeyPinned = ''
@@ -218,15 +234,17 @@ export function useJourneyScroll({ enabled, panel, content, header, track, viewp
   }, [enabled, panel, content, header, track, viewport, segments, scroller, onProgress])
 
   function goTo(progress, immediate) {
-    if (trigger.current) {
+    const pin = trigger.current
+    if (pin) {
       // Wait for a native swipe to settle before jumping to a selected month.
-      if (!immediate && scrollEngine.current?.isScrolling() && scroller.current?.isScrolling !== 'smooth') {
+      const swiping = scrollEngine.current?.isScrolling() && scroller.current?.isScrolling !== 'smooth'
+      if (!immediate && isPageWithinPin(pin) && swiping) {
         queuedMonth.current = progress
         return
       }
 
       queuedMonth.current = null
-      scrollPageTo(trigger.current, progress, scroller.current, { immediate })
+      scrollPageTo(pin, progress, scroller.current, { immediate })
       return
     }
 

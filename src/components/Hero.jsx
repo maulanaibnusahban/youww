@@ -5,7 +5,7 @@ import * as m from 'motion/react-m'
 import { journey } from '../data/journey.js'
 import { useScrollProgress } from '../hooks/useScrollProgress.js'
 import { duration, ease, scrollSpring } from '../lib/animation.js'
-import { Countdown } from './Countdown.jsx'
+import { BirthdayWish } from './BirthdayWish.jsx'
 import { TicketCard } from './TicketCard.jsx'
 import { Container, Section } from './ui/Layout.jsx'
 import { Magnetic } from './ui/Magnetic.jsx'
@@ -142,7 +142,7 @@ export function Hero({ ready, titleRef, dateLabel }) {
             className="mt-4 space-y-6 sm:mt-5 sm:space-y-7"
           >
             <p className="max-w-85 text-base leading-relaxed text-muted sm:text-lg">{hero.introduction}</p>
-            <Countdown />
+            <BirthdayWish ready={ready} />
           </m.div>
         </div>
 

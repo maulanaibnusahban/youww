@@ -8,7 +8,7 @@ function photo(url, alt, width = 1200, height = 1600) {
 
 export const journey = {
   title: "The Journey",
-  description: `Sebuah perjalanan ulang tahun untuk ${fullName}, dari 2006 hingga usia ${age}.`,
+  description: `Sebuah perjalanan ${fullName}.`,
   recipient: { name, fullName },
   birthday: {
     date: "2026-12-12T00:00:00+07:00",
@@ -32,13 +32,14 @@ export const journey = {
     hints: ["Ketuk tombol untuk memulai", "Ayo, jangan malu-malu", "Tirainya tidak menggigit"],
   },
   hero: {
-    greeting: "Selamat Ulang Tahun",
+    greeting: "Happy birthday",
     introduction: "Dua puluh tahun, dua belas bab, dan masih banyak tempat baik untuk dituju.",
+    wish: {
+      text: "Here’s to your next chapter.",
+      accent: "next chapter.",
+    },
     cta: "Mulai perjalanan",
-    photo: photo(
-      "https://picsum.photos/seed/journey-hero/1200/1600?grayscale",
-      "Siluet rambut seseorang dengan cahaya kabur di latar belakang",
-    ),
+    photo: photo("/hero.jpeg", "heroo capture"),
   },
   ticket: {
     title: "Tiket Perjalanan",
@@ -46,11 +47,6 @@ export const journey = {
     destination: { label: "Tujuan", value: `Usia ${age}` },
     travelClass: { label: "Kelas", value: "Spesial" },
     note: { label: "Catatan", value: "Dilarang turun sebelum selesai" },
-  },
-  countdown: {
-    heading: "Menuju hari ulang tahun",
-    units: ["Hari", "Jam", "Menit", "Detik"],
-    arrived: "Hari ini adalah harinya",
   },
   route: {
     title: "Jejak perjalanan",
@@ -70,7 +66,7 @@ export const journey = {
       story:
         "Januari membuka satu halaman kosong. Semoga kamu punya ruang untuk memulai hal yang diinginkan, satu langkah kecil dulu kalau perlu.",
       note: "Resolusi pertama cukup sederhana: jangan lupa menikmati sarapan.",
-      photo: photo("https://picsum.photos/seed/journey-01/1200/1600", "Gumpalan awan di atas cakrawala"),
+      photo: photo("/january.jpeg", "Bulan pertama yang penuh riuh"),
     },
     {
       number: "02",
@@ -78,12 +74,9 @@ export const journey = {
       shortMonth: "Feb",
       title: "Hal-Hal Kecil",
       story:
-        "Kadang yang paling lama diingat justru hal sederhana. Obrolan yang membuat lupa waktu, makanan yang dibagi, atau kabar kecil yang datang di hari yang tepat.",
-      note: "Hal kecil juga termasuk kentang terakhir yang rela dibagi.",
-      photo: photo(
-        "https://picsum.photos/seed/journey-02/1200/1600",
-        "Seseorang berdiri tanpa alas kaki di rumput dengan gaun terang",
-      ),
+        "Setiap perjalanan besar dimulai dari keberanian untuk mengambil langkah pertama, meskipun kita belum sepenuhnya tahu ke mana akan pergi.",
+      note: "Tidak harus tahu semuanya untuk memulai. GPS saja kadang menghitung ulang rute.",
+      photo: photo("/february.jpeg", "Seseorang berdiri tanpa alas kaki di rumput dengan gaun terang"),
     },
     {
       number: "03",
@@ -93,7 +86,7 @@ export const journey = {
       story:
         "Maret mengingatkan bahwa kemajuan kadang baru terasa saat menoleh. Kebiasaan kecil yang hari ini terasa biasa bisa jadi hal yang dulu susah sekali dilakukan.",
       note: "Berjalan pelan masih dihitung jalan. Bahkan kalau sempat mampir jajan.",
-      photo: photo("https://picsum.photos/seed/journey-03/1200/1600", "Jalan lurus dengan garis putus-putus menuju pegunungan"),
+      photo: photo("maret.jpeg", "Jalan lurus dengan garis putus-putus menuju pegunungan"),
     },
     {
       number: "04",
@@ -103,10 +96,7 @@ export const journey = {
       story:
         "Semoga ada satu sore di April yang bisa kamu pakai untuk menarik napas panjang, mematikan notifikasi, dan menikmati waktu tanpa buru-buru.",
       note: "Jeda sebentar boleh. Bahkan playlist punya spasi di antara lagu.",
-      photo: photo(
-        "https://picsum.photos/seed/journey-04/1200/1600",
-        "Langit-langit melengkung tinggi dengan deretan lengkung yang simetris",
-      ),
+      photo: photo("/april.jpeg", "Langit-langit melengkung tinggi dengan deretan lengkung yang simetris"),
     },
     {
       number: "05",
@@ -116,7 +106,7 @@ export const journey = {
       story:
         "Mei cocok untuk menemukan ritme yang nyaman. Ada hari yang penuh rencana dan ada hari yang cukup dilewati sambil melakukan satu hal baik untuk diri sendiri.",
       note: "Kalau rencana hari ini cuma tidur lebih awal, itu tetap rencana yang bagus.",
-      photo: photo("https://picsum.photos/seed/journey-05/1200/1600", "Riak gelombang dengan garis busa tipis"),
+      photo: photo("mei.jpeg", "Riak gelombang dengan garis busa tipis"),
     },
     {
       number: "06",
@@ -126,7 +116,7 @@ export const journey = {
       story:
         "Setengah tahun sudah lewat. Anggap Juni sebagai bangku dekat jendela, tempatmu bisa melihat sejauh mana sudah berjalan sambil memilih arah berikutnya.",
       note: "Belum semua rencana tercapai. Tidak semua hal harus tercapai dengan cepat.",
-      photo: photo("https://picsum.photos/seed/journey-06/1200/1600", "Sungai berbatu di antara hutan dan pegunungan"),
+      photo: photo("/juni.jpeg", "Sungai berbatu di antara hutan dan pegunungan"),
     },
     {
       number: "07",
@@ -136,7 +126,7 @@ export const journey = {
       story:
         "Juli membawa kesempatan untuk mencoba sesuatu yang sempat ditunda. Mungkin langkah pertamanya kecil, dan mungkin justru di situlah serunya.",
       note: "Percobaan pertama boleh berantakan. Yang penting ceritanya bisa ditertawakan nanti.",
-      photo: photo("https://picsum.photos/seed/journey-07/1200/1600", "Perenang mengangkat lengan di permukaan danau"),
+      photo: photo("/julay.jpeg", "Perenang mengangkat lengan di permukaan danau"),
     },
     {
       number: "08",
@@ -145,11 +135,8 @@ export const journey = {
       title: "Ruang untuk Bahagia",
       story:
         "Bahagia di Agustus boleh sesederhana duduk bersama orang yang bikin nyaman dan tertawa sampai lupa mau membicarakan apa tadi.",
-      note: "Topik pembicaraan boleh hilang. Camilannya jangan.",
-      photo: photo(
-        "https://picsum.photos/seed/journey-08/1200/1600",
-        "Jalan kota di antara bangunan bertingkat dilihat dari atas",
-      ),
+      note: "Topik pembicaraan boleh hilang. Senyumnya jangan.",
+      photo: photo("/agust.jpeg", "Jalan kota di antara bangunan bertingkat dilihat dari atas"),
     },
     {
       number: "09",
@@ -159,7 +146,7 @@ export const journey = {
       story:
         "September adalah pengingat untuk merayakan kemenangan kecil. Hari yang berhasil dijalani, batas yang berani dijaga, dan bantuan yang akhirnya berani diminta.",
       note: "Satu tugas selesai tetap layak dirayakan, walau daftar tugasnya masih panjang.",
-      photo: photo("https://picsum.photos/seed/journey-09/1200/1600", "Jembatan gantung merah di bawah cahaya senja"),
+      photo: photo("/sept.jpeg", "Jembatan gantung merah di bawah cahaya senja"),
     },
     {
       number: "10",
@@ -169,7 +156,7 @@ export const journey = {
       story:
         "Ada saatnya mengurangi rencana terasa melegakan. Semoga Oktober memberimu waktu untuk menyimpan yang berharga dan memberi ruang untuk hal baru.",
       note: "Folder foto mungkin sulit dirapikan. Mulai dari pikiran dulu.",
-      photo: photo("https://picsum.photos/seed/journey-10/1200/1600", "Seseorang menghadap laut di bawah langit berawan"),
+      photo: photo("/october.jpeg"),
     },
     {
       number: "11",
@@ -179,7 +166,7 @@ export const journey = {
       story:
         "November membawa kabar bahwa stasiun dua puluh sudah dekat. Waktu yang pas untuk mengingat versi kecil yang penasaran dan memberinya alasan untuk bangga.",
       note: "Seragam mungkin sudah ganti. Semangat menunggu jam istirahat masih sama.",
-      photo: photo("https://picsum.photos/seed/journey-11/1200/1600", "Hutan pinus yang diselimuti kabut"),
+      photo: photo("/november.jpeg"),
     },
     {
       number: "12",
@@ -189,7 +176,7 @@ export const journey = {
       story:
         "Pada 12 Desember, Usiamu sampai di 20. Pemandangan dari jendela makin luas, dan kereta ini masih punya banyak kursi kosong untuk hal-hal baik.",
       note: "Resmi tidak bisa lagi bilang 'masih remaja', tapi tetap boleh bilang 'masih capek'.",
-      photo: photo("https://picsum.photos/seed/journey-13/1200/1600", "Atap-atap kota disinari matahari senja"),
+      photo: photo("/december.jpeg", "Atap-atap kota disinari matahari senja"),
     },
   ],
   facts: {
@@ -205,37 +192,22 @@ export const journey = {
   marquee: `Happy Birthday ${name}`,
   gallery: {
     label: "Galeri",
-    title: "Potongan Kenangan",
-    accent: "Kenangan",
+    title: "Pieces of Memories",
+    accent: "Memories",
     description: "Kumpulan gambar yang menemani perjalanan ini. Pilih foto untuk melihatnya lebih dekat.",
     open: "Perbesar foto",
     close: "Tutup galeri",
     previous: "Foto sebelumnya",
     next: "Foto berikutnya",
     photos: [
-      photo(
-        "https://picsum.photos/seed/gallery-09/1600/1200",
-        "Rumput keemasan dengan pepohonan gelap di belakangnya",
-        1600,
-        1200,
-      ),
-      photo("https://picsum.photos/seed/gallery-02/1200/1600", "Ranting berdaun rimbun dengan langit berawan"),
-      photo("https://picsum.photos/seed/gallery-03/1200/1600", "Jalan kayu berpagar yang mengarah ke pantai"),
-      photo(
-        "https://picsum.photos/seed/gallery-04/1600/1200",
-        "Hamparan rumput dengan pepohonan yang terselubung kabut",
-        1600,
-        1200,
-      ),
-      photo(
-        "https://picsum.photos/seed/gallery-05/1600/1200",
-        "Garis-garis ladang terbuka yang bertemu di cakrawala",
-        1600,
-        1200,
-      ),
-      photo("https://picsum.photos/seed/gallery-06/1200/1600", "Seseorang duduk di kano menghadap danau dan hutan"),
-      photo("https://picsum.photos/seed/gallery-07/1200/1600", "Riak air yang berlapis-lapis di permukaan laut"),
-      photo("https://picsum.photos/seed/gallery-08/1600/1200", "Danau yang membentang di kaki pegunungan", 1600, 1200),
+      photo("/agust.jpeg", "Rumput keemasan dengan pepohonan gelap di belakangnya", 1600, 1200),
+      photo("juni.jpeg", ""),
+      photo("julay.jpeg", ""),
+      photo("december.jpeg", "Hamparan rumput dengan pepohonan yang terselubung kabut", 1600, 1200),
+      photo("january.jpeg", "Garis-garis ladang terbuka yang bertemu di cakrawala", 1600, 1200),
+      photo("2024.webp", ""),
+      photo("october.jpeg", ""),
+      photo("04.jpeg", "Danau yang membentang di kaki pegunungan", 1600, 1200),
     ],
   },
   letter: {
@@ -248,7 +220,7 @@ export const journey = {
     postscript: "Have a blast on your special day!",
   },
   finale: {
-    title: `Selamat ulang tahun, ${name}.`,
+    title: `Twenty looks good on you.`,
     accent: `${name}.`,
     wish: "Semoga selalu ada hal baik di setiap stasiun berikutnya.",
     button: "Tiup Lilin",
@@ -263,16 +235,23 @@ export const journey = {
     // Pilih lisensi yang mengizinkan pemakaian di situs pribadi dan ikuti ketentuan atribusi.
     tracks: [
       {
-        id: "track-01",
-        title: "Follow the Road",
-        artist: "Josh Woodward",
-        src: "/audio/track-01.mp3",
+        id: "about-you",
+        title: "About You",
+        artist: "The 1975",
+        src: "/audio/aboutyouthe1975.mp3",
+        startAtSeconds: 5,
       },
       {
-        id: "track-02",
-        title: "The Dreamers",
-        artist: "Josh Woodward",
-        src: "/audio/track-02.mp3",
+        id: "kita-lewati-berdua",
+        title: "Kita Lewati Berdua",
+        artist: "Overnight",
+        src: "/audio/overnightkitalewatiberdua.m4a",
+      },
+      {
+        id: "33x",
+        title: "33x",
+        artist: "Perunggu",
+        src: "/audio/perunggu33x.mp3",
       },
     ],
   },

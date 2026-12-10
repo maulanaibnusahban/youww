@@ -36,10 +36,10 @@ Foto perjalanan dan galeri memakai sumber berwarna. Tampilan awal hitam putih da
 
 ### Memasang lagu latar
 
-Lagu bawaan adalah **Follow the Road** dan **The Dreamers** oleh Josh Woodward. Kedua MP3 tersimpan di `public/audio/`. Informasi sumber dan lisensi tercatat di [ATTRIBUTION.txt](public/audio/ATTRIBUTION.txt).
+Urutan playlist adalah **About You** (The 1975), **Kita Lewati Berdua** (Overnight), dan **33x** (Perunggu). Berkas untuk ketiga lagu tersimpan di `public/audio/`.
 
-1. Untuk mengganti lagu, simpan MP3 berlisensi di `public/audio/`.
-2. Ubah `title`, `artist`, dan `src` pada `music.tracks`. Perbarui informasi sumber dan lisensi di `public/audio/ATTRIBUTION.txt`. Sisakan satu entri untuk pemutar satu lagu.
+1. Untuk mengganti lagu, simpan berkas MP3 atau M4A berlisensi di `public/audio/`.
+2. Ubah `title`, `artist`, dan `src` pada `music.tracks`. Sisakan satu entri untuk pemutar satu lagu.
 3. Jalankan ulang `npm run build` agar file audio ikut tersalin ke `dist/audio/`.
 
 Musik mencoba mulai saat pengunjung menekan **Buka tirai**. Pengunjung bisa mengatur pemutaran dari pill kanan bawah. Di ponsel, ketuk ikon untuk membuka panel. Jika browser menahan pemutaran awal, tekan **Putar musik** pada panel. Jika berkas belum ada atau gagal dimuat, pill menampilkan **Lagu belum tersedia**.
@@ -63,7 +63,7 @@ Vite menghasilkan situs statis di `dist/`. `preview` menyajikan hasil build untu
 | File atau folder | Isi |
 | --- | --- |
 | `src/App.jsx` dan `src/main.jsx` | Titik masuk, tirai, pemutar musik, dan pemuatan bagian halaman secara terpisah. |
-| `src/components/` | Hero, tiket, hitung mundur, perjalanan bulanan, fakta, galeri, lightbox, surat, dan penutup. |
+| `src/components/` | Hero, ucapan ulang tahun, tiket, perjalanan bulanan, fakta, galeri, lightbox, surat, dan penutup. |
 | `src/components/ui/` | Section, Container, foto, markup judul, marquee, dan interaksi magnetic. |
 | `src/data/journey.js` | Teks dan media yang dapat disunting. |
 | `src/hooks/` dan `src/lib/` | Integrasi Lenis dan GSAP ScrollTrigger, kontrol gulir, dan konstanta animasi. |

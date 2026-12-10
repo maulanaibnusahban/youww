@@ -32,7 +32,7 @@ export function Finale() {
   function blowOut() {
     if (blownOut) return
 
-    audio.duckFor((reduced ? duration.quick * 2 : duration.celebration + 0.05) * 1000)
+    audio.duckFor((reduced ? duration.quick * 2 : duration.petalFall) * 1000)
     setBlownOut(true)
   }
 
@@ -77,7 +77,7 @@ export function Finale() {
             </m.p>
           )}
         </div>
-        <FinaleFlowers areaRef={finaleArea} />
+        <FinaleFlowers areaRef={finaleArea} showPetals={blownOut && !reduced} />
       </Container>
 
       <Container as="footer">

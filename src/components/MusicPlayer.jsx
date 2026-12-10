@@ -95,7 +95,7 @@ function useDockLayout(root, dock, trigger, panel, open, desktop) {
       const top = Math.max(bounds.top, visibleTop + 12)
       const right = bounds.right
       const bottom = Math.max(top, Math.min(bounds.bottom, visibleTop + (visibleViewport?.height ?? window.innerHeight) - 12))
-      const important = Array.from(document.querySelectorAll('[data-music-avoid], [role="timer"]'), (element) => element.getBoundingClientRect())
+      const important = Array.from(document.querySelectorAll('[data-music-avoid]'), (element) => element.getBoundingClientRect())
       const dockSpace = findSpace(important, {
         left: right - dockBounds.width,
         right,
@@ -175,7 +175,7 @@ function MusicPanel({ player, panel, closeButton, reduced, close }) {
       transition={{ duration: duration.quick, ease }}
       data-lenis-prevent
     >
-      <div className="flex min-w-0 items-center justify-between gap-2 pt-1">
+      <div className="music-panel-header flex min-w-0 items-center justify-between gap-2 pt-1">
         <div className="min-w-0">
           <p title={track?.title} className="truncate font-display text-2xl leading-tight font-semibold italic">{track?.title}</p>
           <p title={track?.artist} className="music-caption truncate text-xs">{track?.artist}</p>
@@ -194,12 +194,12 @@ function MusicPanel({ player, panel, closeButton, reduced, close }) {
         disabled={!length}
         onChange={controls.seek}
       />
-      <div className="music-caption -mt-3 flex justify-between text-xs tabular-nums" aria-hidden="true">
+      <div className="music-time music-caption flex justify-between text-xs tabular-nums" aria-hidden="true">
         <span>{elapsedTime}</span>
         <span>{totalTime}</span>
       </div>
 
-      <div className="flex items-center justify-center gap-2">
+      <div className="music-playback">
         {hasMultipleTracks && (
           <button type="button" className="music-icon" aria-label={labels.previous} onClick={() => controls.navigate(-1)}>
             <SkipBack size={17} strokeWidth={1.55} aria-hidden="true" />
@@ -213,7 +213,7 @@ function MusicPanel({ player, panel, closeButton, reduced, close }) {
         )}
       </div>
 
-      <div className="music-caption flex min-w-0 items-center gap-1 border-t border-current/20">
+      <div className="music-volume music-caption">
         <button type="button" className="music-icon shrink-0" aria-label={muted ? labels.unmute : labels.mute} onClick={controls.toggleMute}>
           <VolumeIcon size={17} strokeWidth={1.55} aria-hidden="true" />
         </button>

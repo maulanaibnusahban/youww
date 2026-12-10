@@ -1,6 +1,8 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { clamp } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
+import { duration, ease } from '../../lib/animation.js'
 
 const hoverQuery = '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 const fieldWidth = 240
@@ -17,8 +19,19 @@ const particlePositions = [
   [107, 372], [66, 395], [157, 386], [188, 361],
 ]
 
-function FlowerField({ side }) {
-  const id = useId()
+const petalDrops = [
+  { inset: 18, top: 14, size: 19, delay: 0.05, drift: 27, angle: -48, shape: 'petal' },
+  { inset: 63, top: 22, size: 24, delay: 0.21, drift: -19, angle: 20, shape: 'petal' },
+  { inset: 36, top: 10, size: 15, delay: 0.36, drift: 18, angle: -32, shape: 'bloom' },
+  { inset: 76, top: 35, size: 19, delay: 0.13, drift: 28, angle: 54, shape: 'petal' },
+  { inset: 12, top: 43, size: 21, delay: 0.28, drift: 16, angle: -22, shape: 'petal' },
+  { inset: 48, top: 51, size: 15, delay: 0.43, drift: -24, angle: 28, shape: 'bloom' },
+  { inset: 84, top: 17, size: 17, delay: 0.48, drift: -21, angle: -62, shape: 'petal' },
+  { inset: 29, top: 31, size: 17, delay: 0.16, drift: 31, angle: 16, shape: 'bloom' },
+  { inset: 58, top: 41, size: 23, delay: 0.55, drift: -26, angle: 65, shape: 'petal' },
+]
+
+function FlowerField({ side, id }) {
   const mirrored = side === 'right'
 
   return (
@@ -75,6 +88,58 @@ function FlowerField({ side }) {
   )
 }
 
+function FallingPetals({ symbols }) {
+  const [finished, setFinished] = useState(false)
+  if (finished) return null
+
+  return (
+    <m.div
+      className="finale-petal-shower absolute inset-0 overflow-clip"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: [1, 1, 0] }}
+      transition={{ duration: duration.petalFall, times: [0, 0.8, 1], ease }}
+      onAnimationComplete={() => setFinished(true)}
+    >
+      {['left', 'right'].map((side) => {
+        const mirrored = side === 'right'
+        const direction = mirrored ? -1 : 1
+
+        return (
+          <div key={side} className="absolute inset-y-0 w-[clamp(2.75rem,12vw,5rem)] sm:w-1/5 lg:w-[28%]" style={{ [side]: 0 }}>
+            {petalDrops.map(({ inset, top, size, delay, drift, angle, shape }) => {
+              const start = delay + (mirrored ? 0.11 : 0)
+              return (
+                <svg
+                  key={inset}
+                  className="finale-falling-petal absolute"
+                  viewBox="-9 -9 18 18"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeLinecap="round"
+                  focusable="false"
+                  style={{
+                    [side]: `${inset}%`,
+                    top: `${top + (mirrored ? 5 : 0)}%`,
+                    width: size,
+                    height: size,
+                    '--petal-delay': `${start}s`,
+                    '--petal-time': `${duration.petalFall - start}s`,
+                    '--petal-drift': `${direction * drift}px`,
+                    '--petal-angle': `${direction * angle}deg`,
+                    '--petal-spin': `${direction * 155}deg`,
+                  }}
+                >
+                  <use href={`#${symbols}-${shape}`} />
+                </svg>
+              )
+            })}
+          </div>
+        )
+      })}
+    </m.div>
+  )
+}
+
 function spreadParticles(particles, bounds, pointer) {
   if (!bounds.width || !bounds.height) return
 
@@ -101,7 +166,9 @@ function spreadParticles(particles, bounds, pointer) {
   }
 }
 
-export function FinaleFlowers({ areaRef }) {
+export function FinaleFlowers({ areaRef, showPetals }) {
+  const id = useId()
+  const leftSymbols = `${id}-left`
   const artwork = useRef(null)
   const interactive = useMediaQuery(hoverQuery)
 
@@ -160,8 +227,9 @@ export function FinaleFlowers({ areaRef }) {
 
   return (
     <div ref={artwork} className="finale-flowers pointer-events-none absolute inset-0 -z-10 text-muted" data-interactive={interactive} aria-hidden="true">
-      <FlowerField side="left" />
-      <FlowerField side="right" />
+      <FlowerField side="left" id={leftSymbols} />
+      <FlowerField side="right" id={`${id}-right`} />
+      {showPetals && <FallingPetals symbols={leftSymbols} />}
     </div>
   )
 }

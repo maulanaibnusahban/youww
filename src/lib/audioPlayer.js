@@ -268,11 +268,18 @@ export function createAudioPlayer(settings) {
     })
   }
 
+  function seekToTrackStart() {
+    const start = tracks[index].startAtSeconds
+    const position = Number.isFinite(start) && start > 0 && start < element.duration ? start : 0
+    if (element.currentTime !== position) element.currentTime = position
+    syncTime()
+  }
+
   function onEnded() {
     if (intent && settings.loop) {
       const next = nextIndex(1)
       if (next === index) {
-        element.currentTime = 0
+        seekToTrackStart()
         start()
       } else if (next >= 0) loadTrack(next, true)
       return
@@ -305,7 +312,7 @@ export function createAudioPlayer(settings) {
     suspended = document.hidden
 
     const handlers = {
-      loadedmetadata: syncTime,
+      loadedmetadata: seekToTrackStart,
       durationchange: syncTime,
       timeupdate: syncTime,
       playing: () => publish({ playing: !suspended && !element.paused }),

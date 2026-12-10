@@ -4,6 +4,7 @@ export const duration = {
   curtain: 1.32,
   hint: 3.4,
   celebration: 1.28,
+  petalFall: 3.15,
 }
 
 export const ease = [0.22, 1, 0.36, 1]

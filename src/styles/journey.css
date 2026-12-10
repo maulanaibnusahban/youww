@@ -150,6 +150,31 @@
     letter-spacing: -.06em;
   }
 
+  .birthday-wish-copy em {
+    display: block;
+  }
+
+  .birthday-wish-stem {
+    transform-box: view-box;
+    transform-origin: 50% 92%;
+  }
+
+  .birthday-wish-stem-left {
+    --breeze-time: 4.1s;
+    --breeze-delay: .22s;
+  }
+
+  .birthday-wish-stem-right {
+    --breeze-time: 4.4s;
+    --breeze-delay: .38s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .birthday-wish[data-breeze='true'] .birthday-wish-stem {
+      animation: birthday-breeze var(--breeze-time, 4.7s) ease-in-out var(--breeze-delay, 0s) infinite both;
+    }
+  }
+
   .hero-artwork {
     aspect-ratio: 1.06;
     min-height: 19rem;
@@ -288,6 +313,56 @@
 
   .music-caption {
     color: var(--music-muted);
+  }
+
+  .music-time {
+    margin-top: -.75rem;
+  }
+
+  .music-playback {
+    @apply flex items-center justify-center gap-2;
+  }
+
+  .music-volume {
+    @apply flex min-w-0 items-center gap-1 border-t border-current/20;
+  }
+
+  @media (min-width: 320px) and (max-width: 767px) and (max-height: 500px) {
+    .music-panel {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-rows: auto 2.75rem auto;
+      column-gap: .25rem;
+    }
+
+    .music-panel-header,
+    .music-panel > .music-range,
+    .music-time {
+      grid-column: 1 / -1;
+    }
+
+    .music-panel > .music-range,
+    .music-time {
+      grid-row: 2;
+    }
+
+    .music-time {
+      align-self: end;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .music-playback {
+      grid-area: 3 / 1;
+      gap: 0;
+    }
+
+    .music-volume {
+      grid-area: 3 / 2;
+      gap: 0;
+      border-top-width: 0;
+      border-inline-start-width: 1px;
+    }
   }
 
   .music-icon {
@@ -540,6 +615,17 @@
     transition: transform var(--time-quick) var(--curve-reveal);
   }
 
+  .finale-falling-petal {
+    --petal-drop: clamp(10rem, 45svh, 25rem);
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .finale-falling-petal {
+      animation: finale-petal-fall var(--petal-time) linear var(--petal-delay) both;
+    }
+  }
+
   @media (min-width: 1024px) {
     .finale-flower-field {
       --flower-inset: var(--page-gutter);
@@ -616,6 +702,29 @@
   0%, 54%, 73%, 100% { transform: translateX(0); }
   58%, 65% { transform: translateX(-3px); }
   62%, 69% { transform: translateX(3px); }
+}
+
+@keyframes birthday-breeze {
+  0%, 100% { transform: rotate(0deg); }
+  23% { transform: rotate(-4deg); }
+  53% { transform: rotate(5deg); }
+  81% { transform: rotate(-2deg); }
+}
+
+@keyframes finale-petal-fall {
+  0% {
+    transform: translate(0, 0) rotate(var(--petal-angle));
+    opacity: 0;
+  }
+  16% { opacity: .9; }
+  54% {
+    transform: translate(calc(var(--petal-drift) * -.32), calc(var(--petal-drop) * .46)) rotate(calc(var(--petal-angle) + var(--petal-spin) * .5));
+  }
+  78% { opacity: .54; }
+  100% {
+    transform: translate(var(--petal-drift), var(--petal-drop)) rotate(calc(var(--petal-angle) + var(--petal-spin)));
+    opacity: 0;
+  }
 }
 
 @keyframes music-level {
